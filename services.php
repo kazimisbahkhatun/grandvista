@@ -1,0 +1,4 @@
+<?php require 'config.php'; $pageTitle='Services'; $items=$pdo->query("SELECT * FROM services ORDER BY service_id DESC")->fetchAll(); require 'includes/header.php'; ?>
+<section class="page-hero"><span class="eyebrow">What we offer</span><h1>Our Services</h1><p>Personalised planning for life's important moments.</p></section>
+<section class="section"><div class="grid"><?php foreach($items as $s): ?><article class="card"><img src="<?= e($s['image'] ?: 'assets/logo.jpeg') ?>" alt="<?= e($s['service_name']) ?>"><div class="card-body"><h3><?= e($s['service_name']) ?></h3><p><?= nl2br(e($s['description'])) ?></p><div class="price"><?= money($s['price']) ?></div><a class="btn" href="contact.php?event=<?= urlencode($s['service_name']) ?>">Ask About This Service</a></div></article><?php endforeach; ?><?php if(!$items): ?><p class="empty">Services will be added soon.</p><?php endif; ?></div></section>
+<?php require 'includes/footer.php'; ?>
